@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-Tier Docker Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="fade-in">
+            <h1>✅ Enhanced 3-Tier Web Application</h1>
+            <p>Dockerized Architecture with Modern UI</p>
+        </header>
+
+        <section class="architecture fade-in">
+            <h2>🏗️ Application Architecture</h2>
+            <div class="tiers">
+                <div class="tier glass-box" onclick="showTierInfo('frontend')">
+                    <div class="tier-icon">🎨</div>
+                    <h3>Frontend Tier</h3>
+                    <p><strong>Nginx</strong></p>
+                    <p class="port">Port: 9090</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="tier glass-box" onclick="showTierInfo('backend')">
+                    <div class="tier-icon">⚙️</div>
+                    <h3>Backend Tier</h3>
+                    <p><strong>Node.js</strong></p>
+                    <p class="port">Port: 5050</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="tier glass-box" onclick="showTierInfo('database')">
+                    <div class="tier-icon">💾</div>
+                    <h3>Database Tier</h3>
+                    <p><strong>MySQL 8</strong></p>
+                    <p class="port">Port: 3306</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="data-section fade-in">
+            <div class="glass-box">
+                <h2>📊 Fetch Data from Database</h2>
+                <button id="fetchBtn" class="fetch-btn">
+                    <span class="btn-text">Fetch Data</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </div>
+        </section>
+
+        <section id="dataDisplay" class="data-display" style="display:none;">
+            <div class="glass-box">
+                <h2>👥 Users Data</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
